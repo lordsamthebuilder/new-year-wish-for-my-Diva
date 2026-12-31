@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, my Diva</title>
+<meta name="claude:search" content="An animated New Year greeting card website for a loved one. Open the velvet curtain to see fireworks, a marquee name sign and a countdown, pop balloons for wishes, and answer a playful question.">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Dancing+Script:wght@700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b0a2a;--plum:#4a1650;--velvet:#9c1246;--gold:#f8d58c;--pink:#ff8fb8;--cream:#fff3ec;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--night)}
+body{background:var(--night);color:var(--cream);font:500 1.05rem/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+section{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:3rem 1.2rem}
+.stage{min-height:100vh;background:radial-gradient(ellipse 55% 60% at 50% 45%,#7a2a6e 0,var(--night) 75%)}
+h1,h2,.script{font-family:'Dancing Script',cursive;font-weight:700;line-height:1.15}
+h1{font-size:clamp(2.4rem,11vw,4.5rem);color:var(--gold)}
+h2{font-size:clamp(2rem,9vw,3.2rem);color:var(--pink);max-width:18ch}
+.script{font-size:clamp(2.6rem,12vw,4.5rem);color:var(--pink);text-shadow:0 0 24px #ff5c9a}
+.crown{font-size:4rem;line-height:1}
+.open .crown{animation:drop 1.8s 1.4s both cubic-bezier(.3,1.4,.5,1),hover 3.2s 3.2s ease-in-out infinite}
+@keyframes hover{50%{translate:0 -10px;rotate:6deg}}
+@keyframes drop{from{transform:translateY(-60vh) rotate(-40deg);opacity:0}}
+.sign{position:relative;padding:1.4rem 1.6rem;border-radius:999px/60px;background:var(--velvet);box-shadow:0 0 50px #ff5c9a66}
+.sign b{display:block;font:400 clamp(2.6rem,13vw,6rem)/1.1 'Abril Fatface',serif;letter-spacing:.06em;color:var(--cream);text-shadow:0 0 10px var(--gold),0 0 30px var(--gold)}
+.sign i{position:absolute;width:9px;height:9px;margin:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 3px var(--gold);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2;transform:scale(.7)}}
+.sign span{display:inline-block}
+.open .sign span{animation:land 1s both cubic-bezier(.25,1.5,.5,1),wave 3s ease-in-out infinite}
+@keyframes land{from{opacity:0;transform:translateY(-2rem) scale(1.8) rotate(-18deg)}}
+@keyframes wave{50%{translate:0 -6px;text-shadow:0 0 16px var(--pink),0 0 44px var(--pink)}}
+.stage{position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0 0 20%;background:conic-gradient(from 160deg at 50% 0,#0000,#ffe6b033 20deg,#0000 40deg);transform-origin:50% 0;animation:sweep 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.stage>*{position:relative}
+.stage>.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.1;transform:scale(.4)}}
+#wish.show{animation:write 1.2s ease-out both}
+@keyframes write{from{clip-path:inset(0 100% 0 0);opacity:0}}
+.count{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;min-height:3.2em}
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem 1rem;max-width:22rem;padding-bottom:2rem}
+.balloons button{width:74px;height:90px;border:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,#fff 0 4%,var(--c) 30%);font-size:1.6rem;cursor:pointer;position:relative;animation:bob 3s ease-in-out infinite alternate}
+.balloons button::after{content:"";position:absolute;left:50%;top:100%;height:34px;border-left:1px solid var(--cream)}
+.balloons button.popped{animation:pop .35s forwards;pointer-events:none}
+@keyframes bob{to{transform:translateY(-14px) rotate(5deg)}}
+@keyframes pop{to{transform:scale(1.7);opacity:0}}
+#wish{font-family:'Dancing Script',cursive;font-size:2rem;line-height:1.3;color:var(--gold);min-height:5.2rem;max-width:20ch}
+.pick{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;min-height:9rem;align-items:center}
+.btn{font:700 1.05rem Nunito,system-ui,sans-serif;border:2px solid var(--gold);border-radius:99px;padding:.8rem 1.6rem;background:transparent;color:var(--cream);cursor:pointer;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.btn.main{background:var(--gold);color:var(--night)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.curtain{position:fixed;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,#5c0526 0,var(--velvet) 28px,#c42560 40px,#5c0526 64px);}
+.left{left:0;transform-origin:0 0;--k:-6deg}.right{right:0;transform-origin:100% 0;--k:6deg}
+.open .curtain{animation:gather 2.8s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes gather{50%{transform:scaleX(.55) skewY(var(--k))}to{transform:scaleX(0);visibility:hidden}}
+#start{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:4;width:min(82vw,18rem);box-shadow:0 0 0 0 var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 20px transparent}}
+.open #start{display:none}
+.float{position:fixed;bottom:-40px;z-index:2;pointer-events:none;animation:rise 5s cubic-bezier(.4,.1,.7,1) forwards}
+@keyframes rise{25%{translate:24px}50%{translate:-20px}75%{translate:18px}to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,.stage::before{animation:none!important;transition:none!important}.balloons button.popped,.open .curtain{visibility:hidden}}
+</style>
+</head>
+<body>
+<div class="curtain left"></div><div class="curtain right"></div>
+<button class="btn main" id="start">Mehak, tap to open 💌</button>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main id="show" inert>
+<section class="stage">
+  <div class="crown" aria-hidden="true">👑</div>
+  <h1>Happy New Year</h1>
+  <div class="sign" id="sign"><b>MEHAK</b></div>
+  <p class="script">my Diva</p>
+  <p class="count" id="count"></p>
+  <p>Tap the sky for fireworks, then scroll down ✨</p>
+</section>
+
+<section>
+  <h2>Pop a balloon, catch a wish</h2>
+  <div class="balloons" id="balloons"></div>
+  <p id="wish" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2 id="ask">Will you be my Diva in 2027 too?</h2>
+  <div class="pick" id="pick">
+    <button class="btn main" id="yes">Yes, always 💖</button>
+    <button class="btn" id="no">Let me think</button>
+  </div>
+  <p id="end" aria-live="polite"></p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const colors=['#f8d58c','#ff8fb8','#fff3ec','#c79bff','#ff5c7a'];
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+/* marquee bulbs */
+const spots=[];
+for(let k=0;k<=10;k++)spots.push([10+k*8,3]);
+spots.push([98,25],[98,50],[98,75]);
+for(let k=10;k>=0;k--)spots.push([10+k*8,97]);
+spots.push([2,75],[2,50],[2,25]);
+spots.forEach(([x,y],n)=>{const i=document.createElement('i');i.style.cssText=`left:${x}%;top:${y}%;animation-delay:${n%7*.23-1.6}s`;$('sign').append(i)});
+const nm=$('sign').querySelector('b');nm.ariaLabel='MEHAK';
+nm.innerHTML=[...'MEHAK'].map((l,k)=>`<span style="animation-delay:${1.8+k*.18}s,${3+k*.2}s">${l}</span>`).join('');
+for(let k=0;k<45;k++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${rand(2,98)}%;top:${rand(2,95)}%;animation-delay:-${rand(0,3)}s`;document.querySelector('.stage').append(s)}
+
+/* fireworks */
+const cv=$('sky'),g=cv.getContext('2d');let bits=[],rockets=[],last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+function burst(x=rand(.15,.85)*innerWidth,y=rand(.12,.45)*innerHeight,heart=Math.random()<.4){
+  if(!calm)rockets.push({x,y,heart,sx:x+rand(-60,60),t:0});
+}
+function explode({x,y,heart}){
+  const c=colors[Math.random()*colors.length|0],c2=colors[Math.random()*colors.length|0];
+  for(let i=0;i<90;i++){
+    const inner=i%3==0,t=i/90*Math.PI*2,s=inner?rand(1,2.5):rand(3.5,5);
+    const vx=heart?Math.sin(t)**3*(inner?2.5:4.5):Math.cos(t)*s;
+    const vy=heart?-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*(inner?.15:.27):Math.sin(t)*s;
+    bits.push({x,y,vx,vy,c:inner?c2:c,life:rand(.8,1.2)});
+  }
+}
+function line(x,y,dx,dy,c,w){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x-dx,y-dy);g.stroke()}
+(function draw(now=0){
+  const f=Math.min((now-last)/16.7,3)||1;last=now;
+  g.clearRect(0,0,innerWidth,innerHeight);
+  g.globalCompositeOperation='lighter';g.lineCap='round';
+  rockets=rockets.filter(r=>{
+    r.t+=f/48;
+    const at=t=>{const e=1-(1-t)**3;return[r.sx+(r.x-r.sx)*e,innerHeight+(r.y-innerHeight)*e]};
+    const [x,y]=at(Math.min(r.t,1)),[px,py]=at(Math.max(Math.min(r.t,1)-.1,0));
+    g.globalAlpha=.9;line(x,y,x-px,y-py,'#f8d58c',2.5);
+    if(r.t<1)return true;
+    explode(r);return false;
+  });
+  bits=bits.filter(p=>(p.life-=.012*f)>0);
+  for(const p of bits){
+    p.vx*=.965**f;p.vy=p.vy*.965**f+.04*f;p.x+=p.vx*f;p.y+=p.vy*f;
+    g.globalAlpha=Math.min(p.life,1)*(p.life<.4&&Math.random()<.3?.2:1);
+    line(p.x,p.y,p.vx*3,p.vy*3,p.c,2.4);
+  }
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';requestAnimationFrame(draw);
+})();
+
+function hearts(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='float';s.textContent=['💖','✨','🌹','👑'][i%4];s.style.cssText=`left:${rand(2,92)}%;font-size:${rand(1.2,2.4)}rem;animation-delay:${rand(0,1.5)}s`;document.body.append(s);setTimeout(()=>s.remove(),7000)}}
+
+$('start').onclick=()=>{
+  document.body.classList.add('open');$('show').inert=false;
+  for(let i=0;i<5;i++)setTimeout(burst,900+i*350);
+  setTimeout(()=>hearts(20),1200);
+  setInterval(()=>{if(!document.hidden&&scrollY<innerHeight/2)burst()},1500);
+};
+addEventListener('click',e=>{if(!e.target.closest('button')&&!$('show').inert)burst(e.clientX,e.clientY)});
+
+/* countdown */
+const midnight=new Date(2027,0,1);let rang=false;
+function tick(){
+  const s=Math.ceil((midnight-Date.now())/1000);
+  if(s>0){$('count').textContent=`${Math.floor(s/3600)}h ${Math.floor(s/60)%60}m ${s%60}s until our 2027 begins`;return}
+  $('count').textContent='2027 is here, and my first wish is for you 🥂';
+  if(!rang&&!$('show').inert){rang=true;for(let i=0;i<14;i++)setTimeout(burst,i*200)}
+}
+tick();setInterval(tick,1000);
+
+/* balloons */
+[['💖','May your smile steal every show this year.'],
+ ['🌟','May every dream of yours get a standing ovation.'],
+ ['🌸','May your days be soft, happy and full of flowers.'],
+ ['🎀','May you always know how loved you are.'],
+ ['🫶','And may we make a hundred new memories together.']
+].forEach(([icon,text],i)=>{
+  const b=document.createElement('button');
+  b.textContent=icon;b.ariaLabel='Balloon '+(i+1);
+  b.style.cssText=`--c:${['#e8356f','#8d4fd8','#d9548f','#c98a2e','#b01d55'][i]};animation-delay:-${i*.7}s`;
+  b.onclick=()=>{b.classList.add('popped');const w=$('wish');w.textContent=text;w.classList.remove('show');w.offsetWidth;w.classList.add('show');
+    const r=b.getBoundingClientRect();if(!calm)explode({x:r.x+37,y:r.y+45,heart:true})};
+  $('balloons').append(b);
+});
+
+/* the question */
+let tries=0;
+function yes(){
+  $('ask').textContent='Best answer of the year!';
+  $('pick').hidden=true;
+  $('end').textContent='Happy New Year, Mehak. You’re my favourite part of every year. ❤️';
+  hearts(40);for(let i=0;i<8;i++)setTimeout(()=>burst(undefined,undefined,true),i*300);
+}
+$('yes').onclick=yes;
+$('no').onclick=()=>{
+  if(++tries>4)return yes();
+  $('no').style.transform=`translate(${rand(-70,70)}px,${rand(-60,60)}px)`;
+  $('no').textContent=['Nice try 😜','Not allowed!','Divas say yes','Okay, yes 🙈'][tries-1];
+};
+</script>
+</body>
+</html>
